@@ -1,0 +1,73 @@
+<!--meta {
+  "title": "일본 월급 실수령액 계산기 (2026년 手取り 계산)",
+  "description": "일본 월급(額面)을 입력하면 건강보험·후생연금·고용보험·소득세·주민세를 뺀 실수령액(手取り)을 계산합니다. 2026년 協会けんぽ 도도부현별 요율과 178만의 벽 세제 개정 반영.",
+  "tool": true,
+  "scripts": ["/assets/tedori.js"],
+  "faq": [
+    ["일본에서 연봉 400만 엔이면 실수령액은 얼마인가요?", "상여 없이 월 33만 3천 엔 정도로 받는 도쿄 거주 40세 미만 기준, 2026년 제도로 계산하면 연 실수령액은 약 317만 엔(약 79%)입니다. 정확한 값은 위 계산기에 직접 입력해 보세요."],
+    ["일본 실수령액은 보통 額面의 몇 % 인가요?", "연봉 300만~800만 엔 구간에서는 대체로 75~80% 정도입니다. 연봉이 오를수록 소득세율이 올라가서 비율이 낮아집니다."],
+    ["일본에 온 첫해에는 왜 주민세가 없나요?", "주민세는 그해 1월 1일에 일본에 살던 사람에게 <strong>전년도 소득</strong>을 기준으로 부과됩니다. 그래서 첫해에는 0원이고, 2년 차 6월부터 공제가 시작됩니다. 계산기의 ‘일본 온 첫해’를 체크하면 반영됩니다."],
+    ["회사 건강보험조합(健保組合)에 가입돼 있으면 결과가 다른가요?", "네. 이 계산기는 協会けんぽ 요율을 씁니다. 대기업 건강보험조합은 요율이 더 낮은 경우가 많으니, 급여명세서의 건강보험료와 비교해 보세요."],
+    ["40세가 되면 왜 공제가 늘어나나요?", "40세부터 64세까지는 개호보험료(介護保険料)가 건강보험료에 추가됩니다. 2026년도 요율은 1.62%(회사와 반씩 부담)입니다."]
+  ]
+}-->
+<span class="badge">2026년 제도 반영</span>
+<h1>일본 월급 실수령액 계산기 (手取り)</h1>
+<p class="lead">額面(세전) 월급과 상여를 넣으면 사회보험료와 세금을 뺀 실수령액을 계산합니다.</p>
+
+<form class="panel" id="calc" autocomplete="off" onsubmit="return false">
+  <div class="form-grid">
+    <label class="field">월급 (額面, 세전)
+      <span class="input-wrap"><input type="text" inputmode="numeric" name="monthly" value="300,000"><span class="unit">엔</span></span>
+      <small>교통비 등 수당을 포함한 월 총지급액</small>
+    </label>
+    <label class="field">연간 상여(보너스) 합계
+      <span class="input-wrap"><input type="text" inputmode="numeric" name="bonus" value="0"><span class="unit">엔</span></span>
+      <small>없으면 0</small>
+    </label>
+    <label class="field">상여 지급 횟수
+      <select name="bonusCount"><option value="1">연 1회</option><option value="2" selected>연 2회</option><option value="3">연 3회</option></select>
+    </label>
+    <label class="field">근무지 (건강보험 요율)
+      <select name="pref" id="pref"></select>
+    </label>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
+    <label class="check"><input type="checkbox" name="care40"> 40세 이상 65세 미만 (개호보험료 추가)</label>
+    <label class="check"><input type="checkbox" name="firstYear"> 일본에 온 첫해 (올해 1월 1일에 일본에 살지 않았음 → 주민세 없음)</label>
+  </div>
+</form>
+
+<section class="panel" aria-live="polite">
+  <div class="result-hero">
+    <div class="stat main"><div class="k">연간 실수령액</div><div class="v" id="r-net">-</div><div class="s" id="r-net-krw"></div></div>
+    <div class="stat"><div class="k">월 평균 실수령액</div><div class="v" id="r-month">-</div><div class="s" id="r-month-krw"></div></div>
+    <div class="stat"><div class="k">額面 대비</div><div class="v" id="r-pct">-</div><div class="s" id="r-gross"></div></div>
+  </div>
+  <div class="bar" id="bar"></div>
+  <div class="legend" id="legend"></div>
+
+  <h3>공제 내역</h3>
+  <table class="breakdown">
+    <thead><tr><th>항목</th><th>매월(상여 없는 달)</th><th>연간</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <p class="note">소득세·주민세의 ‘매월’ 값은 연간 금액을 12로 나눈 평균입니다. 실제 원천징수는 월별 세액표로 계산되고 연말정산(年末調整)으로 정산됩니다.</p>
+</section>
+
+<h2>계산 방식</h2>
+<ul>
+  <li><strong>건강보험·개호보험·子ども・子育て支援金</strong>: 월급을 標準報酬月額 등급으로 바꾼 뒤 요율을 곱하고, 회사와 반씩 나눕니다. 건강보험은 協会けんぽ 令和8年度 도도부현별 요율(예: 도쿄 9.85%)을 씁니다.</li>
+  <li><strong>후생연금</strong>: 18.3%를 회사와 반씩(9.15%). 표준보수월액 65만 엔이 상한입니다.</li>
+  <li><strong>고용보험</strong>: 2026년도 일반 사업 근로자 부담 0.5%.</li>
+  <li><strong>소득세</strong>: 2026년분 給与所得控除(최저 74만 엔)와 基礎控除(합계소득 489만 엔 이하 104만 엔)를 적용하고, 부흥특별소득세 2.1%를 더합니다.</li>
+  <li><strong>주민세</strong>: 소득할 10% + 균등할 5,000엔. 작년에도 같은 연봉이었다고 가정합니다.</li>
+</ul>
+<p class="note warn">부양가족·배우자 공제, 생명보험료·iDeCo 공제는 반영하지 않습니다. 이런 공제가 있으면 실제 세금은 더 적습니다.</p>
+
+<h2>2026년에 바뀐 점</h2>
+<ul>
+  <li><strong>‘178만 엔의 벽’</strong>: 소득세 基礎控除가 최대 104만 엔, 給与所得控除 최저액이 74만 엔으로 올랐습니다. 대부분의 회사원은 소득세가 줄었고, 특히 연봉 약 665만 엔 이하에서 효과가 큽니다. 2026년 12월 연말정산에서 1년 치를 한꺼번에 정산합니다.</li>
+  <li><strong>子ども・子育て支援金 신설</strong>: 2026년 4월분부터 건강보험료와 함께 0.23%(근로자 0.115%)를 걷습니다.</li>
+  <li><strong>고용보험료 인하</strong>: 근로자 부담이 0.55%에서 0.5%로 내려갔습니다.</li>
+</ul>

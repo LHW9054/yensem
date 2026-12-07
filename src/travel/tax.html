@@ -1,0 +1,47 @@
+<!--meta {
+  "title": "일본 소비세 계산기 (税込・税抜 10%·8%)",
+  "description": "일본 가격표의 税込(세금 포함)·税抜(세금 제외) 금액을 바로 변환합니다. 표준세율 10%, 식품 경감세율 8%, 원화 환산까지.",
+  "tool": true,
+  "section": "travel",
+  "scripts": ["/assets/tax.js"],
+  "faq": [
+    ["税込와 税抜는 무슨 뜻인가요?", "税込(제이코미)는 소비세가 포함된 가격, 税抜(제이누키)는 소비세를 뺀 가격입니다. 일본은 원칙적으로 税込 가격을 표시해야 하지만, 税抜 가격을 크게 써 둔 가게도 있어 계산대에서 놀라는 경우가 있습니다."],
+    ["왜 같은 음식인데 세율이 다른가요?", "음식을 포장(テイクアウト)해 가면 경감세율 8%, 매장에서 먹으면(イートイン) 10%가 적용됩니다. 주류와 외식은 10%입니다."]
+  ]
+}-->
+<h1>일본 소비세 계산기</h1>
+<p class="lead">가격표에 적힌 금액을 넣으면 세금 포함·제외 금액과 원화를 한 번에 보여줍니다.</p>
+
+<form class="panel" id="calc" autocomplete="off" onsubmit="return false">
+  <div class="form-grid">
+    <label class="field">금액
+      <span class="input-wrap"><input type="text" inputmode="numeric" name="amount" value="1,000"><span class="unit">엔</span></span>
+    </label>
+    <label class="field">입력한 금액은
+      <select name="mode"><option value="ex">税抜 (세금 제외)</option><option value="in">税込 (세금 포함)</option></select>
+    </label>
+    <label class="field">세율
+      <select name="rate"><option value="10">10% (일반·외식·주류)</option><option value="8">8% (포장 음식·음료)</option></select>
+    </label>
+  </div>
+</form>
+
+<section class="panel" aria-live="polite">
+  <div class="result-hero">
+    <div class="stat main"><div class="k">세금 포함 (税込)</div><div class="v" id="r-in">-</div><div class="s" id="r-in-krw"></div></div>
+    <div class="stat"><div class="k">세금 제외 (税抜)</div><div class="v" id="r-ex">-</div><div class="s" id="r-ex-krw"></div></div>
+    <div class="stat"><div class="k">소비세</div><div class="v" id="r-tax">-</div><div class="s" id="r-tax-krw"></div></div>
+  </div>
+</section>
+
+<h2>일본 소비세 한눈에</h2>
+<table class="breakdown">
+  <thead><tr><th>구분</th><th>세율</th></tr></thead>
+  <tbody>
+    <tr><td>일반 물품 (옷, 전자제품, 화장품, 기념품)</td><td>10%</td></tr>
+    <tr><td>음식·음료 포장 (편의점·마트·테이크아웃)</td><td>8%</td></tr>
+    <tr><td>매장 안에서 먹는 식사 (イートイン·레스토랑)</td><td>10%</td></tr>
+    <tr><td>주류</td><td>10%</td></tr>
+  </tbody>
+</table>
+<p class="note">관광객은 면세점에서 세금 제외 5,000엔 이상 사면 출국 시 소비세를 돌려받을 수 있습니다. <a href="/travel/menzei/">면세 환급 계산기</a>로 확인해 보세요.</p>

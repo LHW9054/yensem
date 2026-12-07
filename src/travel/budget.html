@@ -1,0 +1,48 @@
+<!--meta {
+  "title": "일본여행 경비 계산기 (총경비·1인당 비용·필요한 엔화)",
+  "description": "일본 여행 인원과 일정, 항공권·숙박·식비를 넣으면 총경비와 1인당 비용, 현지에서 필요한 엔화를 계산합니다. 도쿄·오사카 여행 예산 짜기에 활용하세요.",
+  "tool": true,
+  "section": "travel",
+  "scripts": ["/assets/travel-budget.js"],
+  "faq": [
+    ["일본 3박 4일 여행 경비는 보통 얼마인가요?", "항공권, 숙소 수준, 쇼핑에 따라 크게 달라집니다. 이 계산기에 본인 일정과 예상 금액을 넣으면 총액과 1인당 금액을 바로 볼 수 있습니다."],
+    ["숙박비는 1인 기준인가요, 방 기준인가요?", "이 계산기는 방 1개 1박 요금 × 방 개수로 계산합니다. 일본 호텔은 1인 요금으로 표시하는 경우도 많으니 예약 사이트 표시 기준을 확인하세요."]
+  ]
+}-->
+<h1>일본여행 경비 계산기</h1>
+<p class="lead">입력칸에는 <strong>예시값</strong>이 들어 있습니다. 실제 예약 금액으로 바꿔 보세요.</p>
+
+<form class="panel" id="calc" autocomplete="off" onsubmit="return false">
+  <div class="form-grid">
+    <label class="field">인원<span class="input-wrap"><input type="number" name="people" min="1" value="2"><span class="unit">명</span></span></label>
+    <label class="field">숙박<span class="input-wrap"><input type="number" name="nights" min="0" value="3"><span class="unit">박</span></span></label>
+    <label class="field">항공권 (1인 왕복)<span class="input-wrap"><input type="text" inputmode="numeric" name="flight" value="350,000"><span class="unit">원</span></span></label>
+  </div>
+  <h3>숙박</h3>
+  <div class="form-grid">
+    <label class="field">방 1개 1박 요금<span class="input-wrap"><input type="text" inputmode="numeric" name="hotel" value="15,000"><span class="unit">엔</span></span></label>
+    <label class="field">방 개수<span class="input-wrap"><input type="number" name="rooms" min="1" value="1"><span class="unit">개</span></span></label>
+    <label class="field">숙박세 (1인 1박)<span class="input-wrap"><input type="text" inputmode="numeric" name="stayTax" value="200"><span class="unit">엔</span></span><small>도시마다 다름. 없으면 0</small></label>
+  </div>
+  <h3>현지 비용 (1인 1일)</h3>
+  <div class="form-grid">
+    <label class="field">식비<span class="input-wrap"><input type="text" inputmode="numeric" name="food" value="6,000"><span class="unit">엔</span></span></label>
+    <label class="field">교통비<span class="input-wrap"><input type="text" inputmode="numeric" name="trans" value="1,500"><span class="unit">엔</span></span></label>
+    <label class="field">관광·입장료<span class="input-wrap"><input type="text" inputmode="numeric" name="sight" value="2,000"><span class="unit">엔</span></span></label>
+  </div>
+  <h3>기타 (1인 전체 일정)</h3>
+  <div class="form-grid">
+    <label class="field">쇼핑<span class="input-wrap"><input type="text" inputmode="numeric" name="shop" value="30,000"><span class="unit">엔</span></span></label>
+    <label class="field">공항 이동·유심·보험 등<span class="input-wrap"><input type="text" inputmode="numeric" name="etcKrw" value="40,000"><span class="unit">원</span></span></label>
+  </div>
+</form>
+
+<section class="panel" aria-live="polite">
+  <div class="result-hero">
+    <div class="stat main"><div class="k">총 여행 경비</div><div class="v" id="r-total">-</div><div class="s" id="r-total-s"></div></div>
+    <div class="stat"><div class="k">1인당</div><div class="v" id="r-pp">-</div><div class="s" id="r-days"></div></div>
+    <div class="stat"><div class="k">현지에서 쓸 엔화 (전체)</div><div class="v" id="r-jpy">-</div><div class="s" id="r-jpy-s"></div></div>
+  </div>
+  <table class="breakdown"><thead><tr><th>항목</th><th>원화</th></tr></thead><tbody id="tbody"></tbody></table>
+  <p class="note" id="fx-note">환율 불러오는 중…</p>
+</section>

@@ -1,0 +1,55 @@
+<!--meta {
+  "title": "일본 생활비 예산 계산기 (한 달 생활비·저축액)",
+  "description": "일본 한 달 생활비를 항목별로 입력해 합계와 저축 가능 금액, 원화 환산액을 계산합니다. 도쿄 1인 가구 예시값 제공.",
+  "tool": true,
+  "scripts": ["/assets/budget.js"],
+  "faq": [
+    ["도쿄 1인 가구 한 달 생활비는 얼마 정도인가요?", "월세를 포함해 대략 15만~20만 엔 정도로 잡는 경우가 많습니다. 월세가 가장 큰 변수라서 지역과 집 조건에 따라 크게 달라집니다."],
+    ["회사원은 건강보험·연금을 생활비에 넣어야 하나요?", "회사원은 급여에서 미리 공제되므로 실수령액 기준으로 예산을 짤 때는 넣지 않습니다. 유학생·프리랜서처럼 국민건강보험·국민연금을 직접 낸다면 ‘보험·연금’ 칸에 넣으세요."]
+  ]
+}-->
+<h1>일본 생활비 예산 계산기</h1>
+<p class="lead">입력칸에는 <strong>도쿄 1인 가구 예시값</strong>이 들어 있습니다. 본인 상황에 맞게 바꿔 보세요.</p>
+
+<form class="panel" id="calc" autocomplete="off" onsubmit="return false">
+  <label class="field" style="max-width:340px">월 실수령액 (手取り)
+    <span class="input-wrap"><input type="text" inputmode="numeric" name="income" value="250,000"><span class="unit">엔</span></span>
+    <small>모르겠다면 <a href="/tedori/">실수령액 계산기</a>로 먼저 계산하세요</small>
+  </label>
+  <h3>고정비</h3>
+  <div class="form-grid">
+    <label class="field">월세 + 관리비<span class="input-wrap"><input type="text" inputmode="numeric" name="rent" value="85,000"><span class="unit">엔</span></span></label>
+    <label class="field">전기·가스·수도<span class="input-wrap"><input type="text" inputmode="numeric" name="util" value="12,000"><span class="unit">엔</span></span></label>
+    <label class="field">휴대폰·인터넷<span class="input-wrap"><input type="text" inputmode="numeric" name="tel" value="8,000"><span class="unit">엔</span></span></label>
+    <label class="field">보험·연금 (직접 내는 경우)<span class="input-wrap"><input type="text" inputmode="numeric" name="ins" value="0"><span class="unit">엔</span></span></label>
+    <label class="field">구독 서비스<span class="input-wrap"><input type="text" inputmode="numeric" name="sub" value="2,000"><span class="unit">엔</span></span></label>
+  </div>
+  <h3>변동비</h3>
+  <div class="form-grid">
+    <label class="field">식비<span class="input-wrap"><input type="text" inputmode="numeric" name="food" value="45,000"><span class="unit">엔</span></span></label>
+    <label class="field">생활용품<span class="input-wrap"><input type="text" inputmode="numeric" name="daily" value="5,000"><span class="unit">엔</span></span></label>
+    <label class="field">교통비 (회사 지급분 제외)<span class="input-wrap"><input type="text" inputmode="numeric" name="trans" value="3,000"><span class="unit">엔</span></span></label>
+    <label class="field">교제·취미<span class="input-wrap"><input type="text" inputmode="numeric" name="fun" value="20,000"><span class="unit">엔</span></span></label>
+    <label class="field">옷·미용<span class="input-wrap"><input type="text" inputmode="numeric" name="cloth" value="8,000"><span class="unit">엔</span></span></label>
+    <label class="field">한국 왕복·경조사 (월 환산)<span class="input-wrap"><input type="text" inputmode="numeric" name="korea" value="5,000"><span class="unit">엔</span></span></label>
+    <label class="field">기타<span class="input-wrap"><input type="text" inputmode="numeric" name="etc" value="5,000"><span class="unit">엔</span></span></label>
+  </div>
+</form>
+
+<section class="panel" aria-live="polite">
+  <div class="result-hero">
+    <div class="stat main"><div class="k">한 달 생활비</div><div class="v" id="r-total">-</div><div class="s" id="r-total-krw"></div></div>
+    <div class="stat"><div class="k">월 저축 가능액</div><div class="v" id="r-save">-</div><div class="s" id="r-rate"></div></div>
+    <div class="stat"><div class="k">1년 저축</div><div class="v" id="r-year">-</div><div class="s" id="r-year-krw"></div></div>
+  </div>
+  <div class="bar" id="bar"></div>
+  <div class="legend" id="legend"></div>
+  <p class="note" id="tip"></p>
+</section>
+
+<h2>예산 짤 때 팁</h2>
+<ul>
+  <li><strong>월세는 실수령액의 3분의 1 이하</strong>로 잡는 것이 일본에서도 흔한 기준입니다.</li>
+  <li>일본 회사는 통근 교통비를 따로 지급하는 경우가 많으니 생활비에서 빼고 계산하세요.</li>
+  <li>2년 차부터는 <a href="/guide/juminzei/">주민세</a>가 급여에서 빠지기 시작해 실수령액이 줄어듭니다. 첫해 예산에 여유를 두세요.</li>
+</ul>

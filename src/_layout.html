@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="robots" content="{{robots}}">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{siteName}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="{{themeColor}}">
+{{verifyMeta}}
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<style>:root{--brand:{{themeColor}}}</style>
+{{adsense}}
+{{jsonld}}
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/">{{siteName}}</a>
+    <nav class="site-nav">{{nav}}</nav>
+  </div>
+</header>
+<main class="wrap">
+{{content}}
+{{faq}}
+{{related}}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">이 사이트의 계산 결과는 공개된 제도를 바탕으로 한 추정치이며 참고용입니다. 실제 금액은 개인 상황과 제도 변경에 따라 다를 수 있으니 중요한 결정 전에는 관할 기관이나 전문가에게 확인하세요.</p>
+    <p class="footer-links"><a href="/about/">사이트 소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/guide/">가이드</a></p>
+    <p>© {{year}} {{siteName}}</p>
+  </div>
+</footer>
+{{scripts}}
+</body>
+</html>

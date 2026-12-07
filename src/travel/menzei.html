@@ -1,0 +1,49 @@
+<!--meta {
+  "title": "일본 면세 환급 계산기 (2026년 11월 리펀드 방식)",
+  "description": "2026년 11월부터 바뀐 일본 면세 리펀드 방식 기준으로 환급액을 계산합니다. 매장별 하루 5,000엔(세금 제외) 조건 충족 여부와 돌려받을 소비세를 엔화·원화로 확인하세요.",
+  "tool": true,
+  "section": "travel",
+  "scripts": ["/assets/menzei.js"],
+  "faq": [
+    ["2026년 11월부터 일본 면세는 어떻게 바뀌었나요?", "2026년 11월 1일 구매분부터 ‘리펀드 방식’이 시행됐습니다. 면세점에서도 일단 세금 포함 가격을 내고, 출국할 때 공항·항만의 면세 수속 단말기에 여권을 제시해 세관 확인을 받으면 소비세 상당액을 돌려받습니다."],
+    ["면세를 받으려면 얼마 이상 사야 하나요?", "같은 매장에서 하루 구매액이 세금 제외 5,000엔 이상이어야 합니다. 계산기는 매장별로 이 조건을 확인합니다."],
+    ["언제까지 출국해야 환급받을 수 있나요?", "구매일로부터 90일 이내에 출국하면서 세관 확인을 받아야 합니다."],
+    ["일본에서 먹어버린 과자도 환급되나요?", "아니요. 음식·화장품 같은 소모품을 일본 안에서 소비하면 환급받을 수 없습니다. 또 한 영수증에 있는 물건 중 하나라도 가지고 나가지 않으면 그 영수증 전체가 환급 대상에서 빠지니 주의하세요."],
+    ["환급은 어떤 방법으로 받나요?", "환급 방법과 시기, 수수료 여부는 면세점마다 다를 수 있습니다. 구매할 때 매장에 확인하세요. 계산기의 ‘환급 수수료’ 칸에 매장 안내 비율을 넣으면 반영됩니다."]
+  ]
+}-->
+<span class="badge">2026.11.1 리펀드 방식 반영</span>
+<h1>일본 면세 환급 계산기</h1>
+<p class="lead">매장에서 낸 <strong>세금 포함 가격(税込)</strong>을 매장별로 넣으면, 면세 조건을 채웠는지와 출국할 때 돌려받을 금액을 계산합니다.</p>
+
+<form class="panel" id="calc" autocomplete="off" onsubmit="return false">
+  <div class="row-list" id="rows"></div>
+  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+    <button type="button" id="add">+ 매장 추가</button>
+    <button type="button" class="ghost" id="reset">초기화</button>
+  </div>
+  <div class="form-grid" style="margin-top:16px">
+    <label class="field">환급 수수료 (매장 안내가 있을 때)
+      <span class="input-wrap"><input type="number" name="fee" min="0" step="0.1" value="0"><span class="unit">%</span></span>
+      <small>매장마다 다를 수 있어요. 모르면 0</small>
+    </label>
+  </div>
+</form>
+
+<section class="panel" aria-live="polite">
+  <div class="result-hero">
+    <div class="stat main"><div class="k">돌려받을 금액</div><div class="v" id="r-refund">-</div><div class="s" id="r-refund-krw"></div></div>
+    <div class="stat"><div class="k">면세 대상 구매액</div><div class="v" id="r-eligible">-</div><div class="s" id="r-count"></div></div>
+    <div class="stat"><div class="k">조건 미달 매장</div><div class="v" id="r-short">-</div><div class="s" id="r-short-s"></div></div>
+  </div>
+  <table class="breakdown"><thead><tr><th>매장</th><th>세금 제외</th><th>환급액</th></tr></thead><tbody id="tbody"></tbody></table>
+</section>
+
+<h2>새 면세 제도(리펀드 방식) 이용 순서</h2>
+<ol>
+  <li>면세점에서 <strong>여권을 보여주고</strong> 세금 포함 가격으로 계산합니다.</li>
+  <li>구매한 물건은 <strong>뜯거나 일본에서 쓰지 말고</strong> 그대로 가지고 다닙니다.</li>
+  <li>출국 날 공항·항만의 <strong>면세 수속 단말기에 여권을 제시</strong>하고 세관 확인을 받습니다. 구매일로부터 90일 이내여야 합니다.</li>
+  <li>세관 확인이 끝나면 면세점에서 소비세 상당액을 환급합니다.</li>
+</ol>
+<p class="note warn">한 영수증의 물건 중 하나라도 가지고 나가지 않으면 그 영수증 전체가 환급되지 않습니다. 자세한 내용은 <a href="/guide/menzei-2026/">2026년 면세 제도 변경 가이드</a>를 참고하세요.</p>

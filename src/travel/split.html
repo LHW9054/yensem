@@ -1,0 +1,42 @@
+<!--meta {
+  "title": "여행 정산 계산기 (더치페이·N빵 자동 계산)",
+  "description": "여행에서 각자 결제한 금액을 입력하면 누가 누구에게 얼마를 보내면 되는지 최소 송금 횟수로 정산해 줍니다. 엔화로 입력하고 원화로 정산까지.",
+  "tool": true,
+  "section": "travel",
+  "scripts": ["/assets/split.js"],
+  "faq": [
+    ["송금 횟수를 줄이는 방식인가요?", "네. 각자 낸 돈과 내야 할 돈의 차이를 계산한 뒤, 많이 받아야 하는 사람과 많이 내야 하는 사람을 차례로 짝지어 송금 횟수가 적어지도록 정산합니다."],
+    ["입력한 내용은 저장되나요?", "입력값은 지금 쓰는 브라우저에만 저장되고 서버로 전송되지 않습니다."]
+  ]
+}-->
+<h1>여행 정산 계산기</h1>
+<p class="lead">각자 결제한 금액만 적으면, 누가 누구에게 얼마를 보내면 되는지 알려드려요. 모든 비용은 참여자 전원이 똑같이 나눈다고 계산합니다.</p>
+
+<form class="panel" id="calc" autocomplete="off" onsubmit="return false">
+  <div class="form-grid">
+    <label class="field">참여자 (쉼표로 구분)
+      <input type="text" id="members" value="민수, 지영, 서준">
+    </label>
+    <label class="field">입력 통화
+      <select id="cur"><option value="JPY">엔화 (JPY)</option><option value="KRW">원화 (KRW)</option></select>
+    </label>
+  </div>
+  <h3>결제 내역</h3>
+  <div class="row-list" id="rows"></div>
+  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+    <button type="button" id="add">+ 내역 추가</button>
+    <button type="button" class="ghost" id="reset">초기화</button>
+  </div>
+</form>
+
+<section class="panel" aria-live="polite">
+  <div class="result-hero">
+    <div class="stat main"><div class="k">총 지출</div><div class="v" id="r-total">-</div><div class="s" id="r-total-s"></div></div>
+    <div class="stat"><div class="k">1인당 부담</div><div class="v" id="r-pp">-</div><div class="s" id="r-pp-s"></div></div>
+  </div>
+  <h3>이렇게 보내세요</h3>
+  <div id="transfers"></div>
+  <h3>개인별 내역</h3>
+  <table class="breakdown"><thead><tr><th>이름</th><th>낸 돈</th><th>받을/낼 돈</th></tr></thead><tbody id="tbody"></tbody></table>
+  <div style="margin-top:12px"><button type="button" class="ghost" id="copy">정산 결과 복사</button> <span class="muted" id="copied"></span></div>
+</section>

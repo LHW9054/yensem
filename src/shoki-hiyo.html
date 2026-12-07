@@ -1,0 +1,68 @@
+<!--meta {
+  "title": "일본 집 초기비용 계산기 (시키킹·레이킹·중개수수료)",
+  "description": "일본 월세 집 계약 초기비용을 계산합니다. 敷金(시키킹)·礼金(레이킹)·仲介手数料·保証会社·火災保険·鍵交換·前家賃까지 합계를 엔화와 원화로 확인하세요.",
+  "tool": true,
+  "scripts": ["/assets/shoki.js"],
+  "faq": [
+    ["일본 집 초기비용은 보통 월세의 몇 배인가요?", "흔히 월세의 4~6배라고 합니다. 敷金·礼金이 0인 ‘제로제로’ 물건이면 2~3배까지 줄어들기도 합니다."],
+    ["敷金(시키킹)과 礼金(레이킹)의 차이는?", "敷金은 보증금이라 퇴거할 때 원상복구 비용을 빼고 돌려받습니다. 礼金은 집주인에게 주는 사례금이라 돌려받지 못합니다."],
+    ["仲介手数料는 꼭 월세 1개월 치인가요?", "법정 상한이 ‘월세 1개월 + 소비세’입니다. 0.5개월이나 무료인 부동산도 있으니 비교해 보세요."],
+    ["외국인은 보증회사 가입이 필수인가요?", "대부분의 물건에서 보증회사(保証会社) 가입을 요구합니다. 초기 보증료는 보통 월세+관리비의 50~100%이고, 매년 1만 엔 안팎의 갱신료가 붙는 경우가 많습니다."]
+  ]
+}-->
+<h1>일본 집 초기비용 계산기</h1>
+<p class="lead">월세와 조건을 넣으면 계약할 때 한 번에 내야 하는 초기비용 합계를 계산합니다.</p>
+
+<form class="panel" id="calc" autocomplete="off" onsubmit="return false">
+  <div class="form-grid">
+    <label class="field">월세 (家賃)
+      <span class="input-wrap"><input type="text" inputmode="numeric" name="rent" value="80,000"><span class="unit">엔</span></span>
+    </label>
+    <label class="field">관리비·공익비 (管理費・共益費)
+      <span class="input-wrap"><input type="text" inputmode="numeric" name="kanri" value="5,000"><span class="unit">엔</span></span>
+    </label>
+    <label class="field">敷金 (보증금)
+      <select name="shiki"><option value="0">0개월</option><option value="0.5">0.5개월</option><option value="1" selected>1개월</option><option value="2">2개월</option></select>
+    </label>
+    <label class="field">礼金 (사례금)
+      <select name="rei"><option value="0">0개월</option><option value="0.5">0.5개월</option><option value="1" selected>1개월</option><option value="2">2개월</option></select>
+    </label>
+    <label class="field">仲介手数料 (중개수수료)
+      <select name="chukai"><option value="0">무료</option><option value="0.5">0.5개월 + 세금</option><option value="1" selected>1개월 + 세금 (상한)</option></select>
+    </label>
+    <label class="field">보증회사 초기 보증료
+      <select name="hosho"><option value="0">없음</option><option value="0.3">월세+관리비의 30%</option><option value="0.5" selected>월세+관리비의 50%</option><option value="0.8">80%</option><option value="1">100%</option></select>
+    </label>
+    <label class="field">화재보험 (火災保険)
+      <span class="input-wrap"><input type="text" inputmode="numeric" name="kasai" value="20,000"><span class="unit">엔</span></span>
+    </label>
+    <label class="field">열쇠 교체비 (鍵交換)
+      <span class="input-wrap"><input type="text" inputmode="numeric" name="kagi" value="16,500"><span class="unit">엔</span></span>
+    </label>
+    <label class="field">기타 (소독·청소비 등)
+      <span class="input-wrap"><input type="text" inputmode="numeric" name="etc" value="0"><span class="unit">엔</span></span>
+    </label>
+    <label class="field">입주일
+      <input type="date" name="moveIn" id="moveIn">
+      <small>입주한 달의 남은 일수만큼 일할 계산</small>
+    </label>
+  </div>
+  <div style="margin-top:14px"><label class="check"><input type="checkbox" name="nextMonth" checked> 다음 달 월세도 미리 냄 (前家賃 — 대부분 이렇게 청구됩니다)</label></div>
+</form>
+
+<section class="panel" aria-live="polite">
+  <div class="result-hero">
+    <div class="stat main"><div class="k">초기비용 합계</div><div class="v" id="r-total">-</div><div class="s" id="r-krw"></div></div>
+    <div class="stat"><div class="k">월세 대비</div><div class="v" id="r-times">-</div><div class="s">월세+관리비 기준</div></div>
+    <div class="stat"><div class="k">돌려받을 수 있는 돈</div><div class="v" id="r-back">-</div><div class="s">敷金 (원상복구비 차감 전)</div></div>
+  </div>
+  <table class="breakdown"><thead><tr><th>항목</th><th>금액</th></tr></thead><tbody id="tbody"></tbody></table>
+</section>
+
+<h2>초기비용 줄이는 방법</h2>
+<ul>
+  <li><strong>敷金·礼金 0(ゼロゼロ) 물건</strong>을 찾으면 월세 2개월 치 정도를 아낄 수 있습니다. 대신 퇴거 시 청소비가 정해져 있는 경우가 많으니 계약서를 확인하세요.</li>
+  <li><strong>프리렌트(フリーレント)</strong>: 처음 1개월 정도 월세가 무료인 물건입니다.</li>
+  <li><strong>중개수수료 협상</strong>: 법정 상한이 1개월 + 세금일 뿐, 0.5개월이나 무료인 곳도 있습니다.</li>
+  <li><strong>입주일 조정</strong>: 월말에 입주하면 그달 일할 월세가 줄지만, 다음 달 월세를 함께 내야 해서 총액은 비슷할 수 있습니다.</li>
+</ul>

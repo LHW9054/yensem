@@ -1,0 +1,44 @@
+<!--meta {
+  "title": "일본 교통패스 본전 계산기 (패스 vs 개별 요금)",
+  "description": "JR 패스, 지역 패스, 지하철 1일권 등 일본 교통패스를 사는 게 이득인지 계산합니다. 탈 구간 요금을 입력하면 패스 가격과 비교해 바로 알려드려요.",
+  "tool": true,
+  "section": "travel",
+  "scripts": ["/assets/pass.js"],
+  "faq": [
+    ["구간 요금은 어디서 확인하나요?", "일본 환승 검색 앱이나 지도 앱에서 출발지와 도착지를 검색하면 요금이 나옵니다. 신칸센은 지정석·자유석에 따라 요금이 다르니 이용할 좌석 기준으로 넣으세요."],
+    ["패스 가격은 왜 직접 입력하나요?", "교통패스 가격은 자주 바뀌고 구매처(해외 구매·현지 구매)에 따라 다를 수 있습니다. 정확한 비교를 위해 공식 사이트에서 확인한 최신 가격을 넣어 주세요."]
+  ]
+}-->
+<h1>교통패스 본전 계산기</h1>
+<p class="lead">패스 가격과 여행 중 탈 구간 요금을 넣으면 패스를 사는 게 이득인지 알려드려요. 패스 가격은 공식 사이트에서 확인한 <strong>최신 가격</strong>을 넣어 주세요.</p>
+
+<form class="panel" id="calc" autocomplete="off" onsubmit="return false">
+  <div class="form-grid">
+    <label class="field">패스 이름<input type="text" id="passName" value="교통패스"></label>
+    <label class="field">패스 가격 (1인)
+      <span class="input-wrap"><input type="text" inputmode="numeric" id="passPrice" value="0"><span class="unit">엔</span></span></label>
+  </div>
+  <h3>탈 구간 (1인 편도 요금)</h3>
+  <div class="row-list" id="rows"></div>
+  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+    <button type="button" id="add">+ 구간 추가</button>
+    <button type="button" class="ghost" id="reset">초기화</button>
+  </div>
+</form>
+
+<section class="panel" aria-live="polite">
+  <div class="result-hero">
+    <div class="stat main"><div class="k">결론</div><div class="v" id="r-verdict">-</div><div class="s" id="r-verdict-s"></div></div>
+    <div class="stat"><div class="k">개별로 사면</div><div class="v" id="r-sum">-</div><div class="s" id="r-cnt"></div></div>
+    <div class="stat"><div class="k">패스 가격</div><div class="v" id="r-pass">-</div><div class="s" id="r-pass-s"></div></div>
+  </div>
+  <div class="bar" id="bar"></div>
+  <p class="muted" style="font-size:.85rem" id="bar-s"></p>
+</section>
+
+<h2>패스 고를 때 체크할 것</h2>
+<ul>
+  <li><strong>이용 가능 노선</strong>: 같은 회사 노선이라도 일부 열차(예: 특정 신칸센 등급)는 패스로 탈 수 없거나 추가 요금이 필요할 수 있습니다.</li>
+  <li><strong>유효 기간</strong>: ‘연속 N일’인지 ‘사용일 기준’인지 확인하세요. 일정 앞뒤 날짜에 이동이 몰려 있으면 패스가 손해일 수 있습니다.</li>
+  <li><strong>시내 이동</strong>: 도심 지하철·버스만 탄다면 IC 교통카드로 그때그때 내는 편이 싼 경우가 많습니다.</li>
+</ul>
