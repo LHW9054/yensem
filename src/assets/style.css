@@ -1,5 +1,5 @@
 *,*::before,*::after{box-sizing:border-box}
-:root{
+:root{color-scheme:light dark;
   --brand:#2f5bd3;
   --bg:#f6f7fb;--card:#fff;--text:#1c2230;--muted:#5d6577;--line:#e3e6ee;
   --good:#127a4a;--warn:#9a5b00;
@@ -32,7 +32,7 @@ label.field{display:flex;flex-direction:column;gap:6px;font-size:.92rem;font-wei
 label.field small{font-weight:400;color:var(--muted)}
 .input-wrap{position:relative;display:flex;align-items:center}
 .input-wrap .unit{position:absolute;right:12px;color:var(--muted);font-size:.9rem;pointer-events:none}
-input[type=text],input[type=number],select{
+input[type=text],input[type=number],input[type=time],select{
   width:100%;font:inherit;font-size:1.02rem;padding:11px 12px;border:1px solid var(--line);border-radius:10px;
   background:var(--bg);color:var(--text);outline:none;transition:border-color .15s
 }

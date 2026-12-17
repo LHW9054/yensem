@@ -5,6 +5,7 @@
   "scripts": {
     "build": "node build.mjs",
     "serve": "node serve.mjs",
+    "test": "node --test",
     "deploy": "node build.mjs && npx --yes wrangler@4 pages deploy dist --project-name yensem --branch main --commit-dirty=true"
   }
 }

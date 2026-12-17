@@ -1,0 +1,56 @@
+<!--meta {
+  "title": "일본 시급 계산기 (심야·연장 수당 포함 월급)",
+  "description": "일본 아르바이트 시급과 출퇴근 시간을 넣으면 심야 25%, 연장 25% 할증을 더한 한 달 예상 월급을 계산합니다. 주 28시간 제한도 함께 알려 줍니다.",
+  "tool": true,
+  "scripts": [
+    "/assets/jikyu.js"
+  ],
+  "faq": [
+    [
+      "심야 할증은 몇 시부터인가요?",
+      "밤 10시부터 새벽 5시까지 일한 시간에 시급의 25%가 더 붙습니다."
+    ],
+    [
+      "연장 할증은 언제 붙나요?",
+      "하루 8시간이나 일주일 40시간을 넘게 일한 시간에 25%가 더 붙습니다. 심야와 겹치면 합쳐서 50%입니다."
+    ],
+    [
+      "유학생은 얼마나 일할 수 있나요?",
+      "자격외활동 허가를 받으면 일주일에 28시간까지입니다. 학칙으로 정한 긴 방학에는 하루 8시간까지 할 수 있습니다."
+    ]
+  ]
+}-->
+<h1>일본 시급 계산기</h1>
+<p class="lead">시급과 출퇴근 시간을 넣으면 심야·연장 수당까지 더한 한 달 월급을 알려 줍니다.</p>
+
+<form class="panel" id="calc" autocomplete="off" onsubmit="return false">
+  <div class="form-grid">
+    <label class="field">시급 (時給)<span class="input-wrap"><input type="text" inputmode="numeric" name="wage" value="1,250"><span class="unit">엔</span></span></label>
+    <label class="field">일주일에 며칠<select name="days"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+    <label class="field">시작 시각<span class="input-wrap"><input type="time" name="start" value="17:00"></span></label>
+    <label class="field">끝나는 시각<span class="input-wrap"><input type="time" name="end" value="23:00"></span><small>시작보다 이르면 다음 날로 계산합니다</small></label>
+    <label class="field">쉬는 시간<span class="input-wrap"><input type="text" inputmode="numeric" name="breakMin" value="0"><span class="unit">분</span></span></label>
+    <label class="field">하루 교통비<span class="input-wrap"><input type="text" inputmode="numeric" name="transport" value="0"><span class="unit">엔</span></span></label>
+  </div>
+</form>
+
+<section class="panel" aria-live="polite">
+  <div class="result-hero">
+    <div class="stat main"><div class="k">한 달 예상 월급</div><div class="v" id="r-month">-</div><div class="s" id="r-month-sub"></div></div>
+    <div class="stat"><div class="k">일주일 근무</div><div class="v" id="r-week">-</div><div class="s" id="r-day"></div></div>
+    <div class="stat"><div class="k">1년 수입 (교통비 제외)</div><div class="v" id="r-year">-</div></div>
+  </div>
+  <div class="bar" id="bar"></div>
+  <div class="legend" id="legend"></div>
+  <p class="note" id="tip"></p>
+</section>
+
+<h2>할증 기준</h2>
+<table class="breakdown">
+  <tr><th>언제</th><th>얼마나</th></tr>
+  <tr><td>밤 10시 ~ 새벽 5시 (深夜)</td><td>+25%</td></tr>
+  <tr><td>하루 8시간 또는 주 40시간을 넘긴 시간 (時間外)</td><td>+25%</td></tr>
+  <tr><td>두 가지가 겹칠 때</td><td>+50%</td></tr>
+</table>
+<p>세금과 보험료를 뺀 금액이 궁금하면 <a href="/tedori/">실수령액 계산기</a>에 월급을 넣어 보세요.</p>
+<p class="note">한 달은 52주 ÷ 12로 계산한 평균입니다. 법정 휴일 근무(+35%)와 회사가 따로 정한 수당은 넣지 않았습니다.</p>

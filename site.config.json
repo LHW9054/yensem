@@ -18,6 +18,8 @@
     { "section": "life", "href": "/tedori/", "title": "일본 월급 실수령액 계산기", "desc": "額面 월급을 넣으면 사회보험·세금 빼고 손에 쥐는 돈(手取り)" },
     { "section": "life", "href": "/furusato/", "title": "후루사토 납세 한도 계산기", "desc": "자기부담 2,000엔으로 끝나는 기부 상한액 추정" },
     { "section": "life", "href": "/shoki-hiyo/", "title": "일본 집 초기비용 계산기", "desc": "시키킹·레이킹·중개수수료·보증회사까지 이사 비용 합계" },
+    { "section": "life", "href": "/jikyu/", "title": "일본 시급 계산기", "desc": "심야·연장 수당까지 더한 아르바이트 한 달 월급" },
+    { "section": "life", "href": "/taishokukin/", "title": "일본 퇴직금 세금 계산기", "desc": "근속 기간으로 공제를 빼고 실제로 받는 퇴직금" },
     { "section": "life", "href": "/budget/", "title": "일본 생활비 예산 계산기", "desc": "월세·식비·광열비로 한 달 생활비와 저축 가능액 계산" },
     { "section": "life", "href": "/exchange/", "title": "엔화 원화 송금 계산기", "desc": "기준환율과 송금 수수료를 반영한 실제 수령액" },
     { "section": "travel", "href": "/travel/menzei/", "title": "일본 면세 환급 계산기", "desc": "2026년 11월 리펀드 방식 기준, 매장별 5,000엔 조건과 환급액" },

@@ -104,6 +104,13 @@ export function incomeTax(taxable) {
   return 0;
 }
 
+/** 과세소득 → 소득세 본세만 (부흥세·끝수 처리 전) */
+export function baseIncomeTax(taxable) {
+  if (taxable <= 0) return 0;
+  const [, rate, ded] = BRACKETS.find(([under]) => taxable < under);
+  return taxable * rate - ded;
+}
+
 const floor1000 = (n) => Math.floor(Math.max(0, n) / 1000) * 1000;
 
 /**

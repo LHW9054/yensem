@@ -1,0 +1,55 @@
+<!--meta {
+  "title": "일본 퇴직금 세금 계산기 (退職金 실수령액)",
+  "description": "일본 퇴직금(退職金)과 근속 기간을 넣으면 퇴직소득공제, 소득세, 주민세를 빼고 실제로 받는 금액을 계산합니다. 근속 5년 이하 특례와 신고서를 안 냈을 때도 비교할 수 있습니다.",
+  "tool": true,
+  "scripts": [
+    "/assets/taishokukin.js"
+  ],
+  "faq": [
+    [
+      "근속 4년 2개월이면 몇 년으로 계산하나요?",
+      "1년 미만은 1년으로 올려서 5년으로 계산합니다. 공제는 40만 엔 × 5년 = 200만 엔입니다."
+    ],
+    [
+      "퇴직소득 신고서를 안 내면 어떻게 되나요?",
+      "공제 없이 퇴직금의 20.42%가 소득세로 먼저 떼입니다. 다음 해에 확정신고를 하면 더 낸 세금을 돌려받을 수 있습니다."
+    ],
+    [
+      "주민세는 다음 해에 또 나오나요?",
+      "퇴직금에 대한 주민세는 받을 때 이미 떼므로 다음 해에 다시 나오지 않습니다. 다만 그해 월급에 대한 주민세는 다음 해에 따로 나옵니다."
+    ]
+  ]
+}-->
+<h1>일본 퇴직금 세금 계산기</h1>
+<p class="lead">퇴직금은 월급보다 세금이 훨씬 적습니다. 퇴직금과 근속 기간만 넣어 보세요.</p>
+
+<form class="panel" id="calc" autocomplete="off" onsubmit="return false">
+  <div class="form-grid">
+    <label class="field">퇴직금 (退職金)<span class="input-wrap"><input type="text" inputmode="numeric" name="amount" value="3,000,000"><span class="unit">엔</span></span></label>
+    <label class="field">근속 연수<span class="input-wrap"><input type="text" inputmode="numeric" name="years" value="5"><span class="unit">년</span></span></label>
+    <label class="field">나머지 개월<span class="input-wrap"><input type="text" inputmode="numeric" name="months" value="0"><span class="unit">개월</span></span><small>1개월이라도 있으면 1년으로 올립니다</small></label>
+  </div>
+  <label style="display:block;margin-top:12px"><input type="checkbox" name="submitted" checked> 회사에 퇴직소득 신고서(退職所得の受給に関する申告書)를 냈어요</label>
+</form>
+
+<section class="panel" aria-live="polite">
+  <div class="result-hero">
+    <div class="stat main"><div class="k">실제로 받는 금액</div><div class="v" id="r-net">-</div><div class="s" id="r-rate"></div></div>
+    <div class="stat"><div class="k">세금 합계</div><div class="v" id="r-tax">-</div></div>
+    <div class="stat"><div class="k">퇴직소득공제</div><div class="v" id="r-ded">-</div><div class="s" id="r-years"></div></div>
+  </div>
+  <table class="breakdown">
+    <tr><th>세금이 붙는 금액 (退職所得)</th><td id="t-taxable">-</td></tr>
+    <tr><th>소득세 + 부흥특별소득세</th><td id="t-income">-</td></tr>
+    <tr><th>주민세 (10%)</th><td id="t-resident">-</td></tr>
+  </table>
+  <p class="note" id="tip"></p>
+</section>
+
+<h2>계산 방법</h2>
+<ul>
+  <li>공제: 20년까지는 1년에 40만 엔(최저 80만 엔), 20년을 넘으면 1년에 70만 엔씩 늘어납니다.</li>
+  <li>공제를 뺀 금액의 <strong>절반</strong>에만 세금이 붙습니다. 근속 5년 이하는 300만 엔을 넘는 부분에 이 혜택이 없습니다.</li>
+  <li>자세한 설명은 <a href="/guide/taishokukin/">일본 퇴직금 세금 계산법</a>에 있습니다.</li>
+</ul>
+<p class="note">회사 임원, 같은 해에 퇴직금을 두 번 받는 경우, iDeCo 일시금을 함께 받는 경우는 계산이 다릅니다.</p>
