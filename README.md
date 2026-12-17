@@ -1,7 +1,7 @@
 # 엔셈 (yensem) — 일본 생활·여행 계산기
 
 일본에 사는 한국인과 일본 여행자를 위한 한국어 계산기 사이트입니다.
-**https://yensem.pages.dev** · 계산기 13개 · 가이드 글 19개 · 외부 라이브러리 0개
+계산기 13개 · 가이드 글 19개 · 외부 라이브러리 0개
 
 ![](docs/home.jpg)
 
@@ -27,7 +27,7 @@
 npm test          # 계산 검사
 npm run build     # src → dist
 npm run serve     # http://localhost:4321
-npm run deploy    # Cloudflare Pages 에 올리기
+npm run deploy    # Cloudflare Pages 에 올리기 (지금은 내려 둔 상태. site.config.json 의 siteUrl 먼저 확인)
 ```
 
 ## 폴더
